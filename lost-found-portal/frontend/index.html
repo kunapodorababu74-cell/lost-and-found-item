@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome - Lost & Found Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      position: relative;
+      font-family: 'Poppins', sans-serif;
+      background: rgba(243,246,252,0.5); /* lighter+transparent */
+      min-height: 100vh;
+      margin: 0;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: url('assets/img/image.jpg') no-repeat center center;
+      background-size: cover;
+      opacity: 0.42; /* higher */
+      filter: blur(6px) brightness(1.08) saturate(1.2); /* soft, clear and nice! */
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.5s;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      color: #4a5568;
+      text-shadow: 0 1px 3px rgba(255,255,255,0.7);
+    }
+    p.lead {
+      font-size: 1.3rem;
+      color: #6b7280;
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+    }
+    .btn {
+      border-radius: 10px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      padding: 14px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      transition: background 0.4s, box-shadow 0.4s;
+      font-size: 1.1rem;
+      margin: 0 10px;
+      border: none;
+      user-select: none;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 5px; height: 5px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      opacity: 0;
+      transform: translate(-50%,-50%) scale(1);
+      transition: opacity 0.4s, transform 0.5s;
+      z-index: 0;
+    }
+    .btn:hover::before {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(30);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      box-shadow: 0 15px 30px rgba(124, 58, 237, 0.5);
+    }
+    .btn-info {
+      background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+    }
+    .btn-info:hover {
+      background: linear-gradient(90deg, #0891b2, #22d3ee);
+      box-shadow: 0 15px 30px rgba(14, 165, 233, 0.5);
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.5rem; }
+      p.lead { font-size: 1.1rem;}
+      .btn { margin: 10px 0; width: 100%; max-width: 280px;}
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Lost & Found Portal</h1>
+  <p class="lead">Easily report and find lost or found items in your college community.</p>
+  <div>
+    <button class="btn btn-primary" onclick="location.href='register.html'">Register</button>
+    <button class="btn btn-info" onclick="location.href='login.html'">Login</button>
+  </div>
+</body>
+</html>

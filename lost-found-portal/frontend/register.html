@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - Lost & Found Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+    }
+    /* Main background image - blurred and color-overlayed */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('assets/img/image3.jpg') no-repeat center center;
+      background-size: cover;
+      opacity: 0.58;
+      filter: blur(7px) brightness(1.05) saturate(1.08);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .main-flex {
+      width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .register-container {
+      display: flex;
+      max-width: 830px;
+      width: 95vw;
+      min-height: 480px;
+      border-radius: 24px;
+      box-shadow: 0 7px 40px #38227622, 0 2px 18px #a98ee544;
+      overflow: hidden;
+      background: rgba(255,255,255,0.21);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin: 3vw auto;
+      border: 1.1px solid #fff5;
+      display: flex;
+     width: 900px; /* or whatever you want */
+     height: 600px; /* or 100vh for full screen */
+     min-height: 420px;
+      max-width: 98vw;
+    }
+    /* Left: form panel */
+    .form-panel {
+      flex: 1.1;
+      background: rgba(255,255,255,0.36);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 42px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-width: 320px;
+      min-height: 430px;
+    }
+    .register-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #251a41;
+      letter-spacing: 1.1px;
+      text-shadow: 0 1px 18px #ffff,0 0 5px #b3aaebe4;
+      text-align: center;
+    }
+    .form-group {
+      position: relative;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #5552a3;
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin-left: 5px;
+      letter-spacing: 0.3px;
+      text-align: left;
+    }
+    .input-flex {
+      display: flex;
+      align-items: center;
+      background: rgba(232,232,255,0.25);
+      border: 1.6px solid #bdb9da;
+      border-radius: 8px;
+      position: relative;
+      transition: border 0.21s;
+    }
+    .input-flex:focus-within {
+      border-color: #803ce2;
+      box-shadow: 0 0 9px #803ce251, 0 1px 4px #ecddfa45;
+      background: rgba(250,245,255,0.43);
+    }
+    .form-icon {
+      margin-left: 13px;
+      margin-right: 6px;
+      font-size: 1.05rem;
+      color: #9255f8;
+      opacity: 0.65;
+    }
+    .form-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 1.06rem;
+      padding: 11px 9px 11px 2px;
+      color: #261150;
+      width: 100%;
+    }
+    .form-input::placeholder {
+      color: #b4abdaaa;
+      font-size: 1rem;
+      letter-spacing:0.6px;
+    }
+    .terms-box {
+      display: flex;
+      align-items: center;
+      font-size: 0.98rem;
+      color: #602ca6;
+      margin-bottom: 15px;
+    }
+    input[type="checkbox"] {
+      accent-color: #7a3ee9;
+      margin-right: 8px;
+      width: 17px; height: 17px;
+    }
+    .btn-register {
+      width: 100%;
+      border-radius: 9px;
+      font-size: 1.13rem;
+      font-weight: 700;
+      padding: 14px 0;
+      background: linear-gradient(90deg, #914ff7 2%, #7032e0 97%);
+      color: #fff;
+      border: none;
+      margin-top: 7px;
+      margin-bottom: 7px;
+      box-shadow: 0 7px 29px #7032e017;
+      cursor: pointer;
+      transition: background 0.19s, box-shadow 0.18s, transform 0.13s;
+    }
+    .btn-register:hover {
+      background: linear-gradient(90deg, #612ae0 5%, #cd86ff 85%);
+      box-shadow: 0 13px 38px #7032e055;
+      transform: scale(1.025);
+    }
+    .switch-message {
+      text-align: center;
+      color: #332a67;
+      margin-top: 7px;font-size: 1.02rem;font-weight:500;
+    }
+    .switch-message a {
+      color: #914ff7;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 3px;
+      transition: color 0.18s;
+    }
+    .switch-message a:hover {
+      color: #220a5f;
+      text-decoration: underline;
+    }
+    #reg-message {
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #e92143;
+      min-height: 1.2em;
+      text-align: center;font-size:0.97rem;
+    }
+
+  .image-panel {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+  background: rgba(255,255,255,0.10); /* Glass effect if you want */
+  border-top-right-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+.image-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+    @media (max-width: 900px) {
+      .register-container { flex-direction: column; min-width: 95vw; }
+      .image-panel { width:90vw; min-height:110px;margin:0 auto;}
+      .form-panel { min-width:90vw; }
+    }
+    @media (max-width:500px) {
+      .form-panel,.image-panel,.register-container { min-width:96vw; border-radius:0;}
+      .register-modal{padding:7px 1vw;}
+    }
+  </style>
+</head>
+<body>
+  <div class="main-flex">
+    <div class="register-container">
+      <!-- Left: REGISTRATION FORM PANEL -->
+      <div class="form-panel">
+        <h2 class="register-title">Registration</h2>
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">Name</label>
+            <div class="input-flex">
+              <span class="form-icon"><i class="fa fa-user"></i></span>
+              <input type="text" id="name" class="form-input" required placeholder="Enter your name"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <div class="input-flex">
+              <span class="form-icon"><i class="fa fa-envelope"></i></span>
+              <input type="email" id="email" class="form-input" required placeholder="Enter your email"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-flex">
+              <span class="form-icon"><i class="fa fa-lock"></i></span>
+              <input type="password" id="password" class="form-input" minlength="6" required placeholder="Create a password"/>
+            </div>
+          </div>
+          <div class="terms-box">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the terms & conditions</label>
+          </div>
+          <div id="reg-message"></div>
+          <button type="submit" class="btn-register">Register</button>
+        </form>
+        <div class="switch-message">
+          Already have account? <a href="login.html">Login</a>
+        </div>
+      </div>
+      <!-- Right: TRANSPARENT IMAGE PANEL -->
+      <div class="image-panel">
+        <img src="assets/img/image2.jpg" class="panel-img" alt="Search illustration">
+      </div>
+    </div>
+  </div>
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var password = document.getElementById("password").value.trim();
+  var terms = document.getElementById("terms").checked;
+  var msg = document.getElementById("reg-message");
+  msg.style.color = "#e92143";
+  msg.textContent = "";
+
+  if (!name || !email || !password) {
+    msg.textContent = "All fields are required!";
+    return;
+  }
+  if (password.length < 6) {
+    msg.textContent = "Password must be at least 6 characters!";
+    return;
+  }
+  if (!terms) {
+    msg.textContent = "You must agree to the terms!";
+    return;
+  }
+  msg.style.color = "#28a745";
+  msg.textContent = "Registered successfully! Redirecting...";
+  setTimeout(() => window.location.href='login.html', 1400);
+});
+</script>
+</body>
+</html>
